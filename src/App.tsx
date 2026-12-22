@@ -1,12 +1,14 @@
 import "./App.css";
 import { useState, useEffect } from "react";
-import type { Run, RunFilter } from "./types/run";
+import type { Run, RunFilter, SortField, SortDirection } from "./types/run";
 import { fetchRuns } from "./services/runs";
 import { RunList } from "./components/RunList/RunList";
 import { RunFilters } from "./components/RunFilters/RunFilters";
 import { RunDetails } from "./components/RunDetails/RunDetails";
 import { Header } from "./components/Header/Header";
 import { RunState } from "./components/RunState/RunState";
+import { sortRuns } from "./utils/sortRuns";
+import { RunSort } from "./components/RunSort/RunSort";
 
 function App() {
   const [runs, setRuns] = useState<Run[]>([]);
@@ -14,6 +16,8 @@ function App() {
   const [query, setQuery] = useState<string>("");
   const [filter, setFilter] = useState<RunFilter>("all");
   const [selectedRun, setSelectedRun] = useState<Run | null>(null);
+  const [sortField, setSortField] = useState<SortField>("createdAt");
+  const [sortDirection, setSortDirection] = useState<SortDirection>("desc");
   
   function loadRuns(fail = false) {
     let ignore = false;
@@ -46,6 +50,16 @@ function App() {
     setFilter("all");
   }
 
+  function handleSort(field: SortField) {
+    if (field === sortField) {
+      setSortDirection((prev) => (prev === "asc" ? "desc" : "asc"));
+      return;
+    }
+  
+    setSortField(field);
+    setSortDirection("desc");
+  }
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const shouldFail = params.get("error") === "1";
@@ -65,6 +79,8 @@ function App() {
   const filteredRuns = searchedRuns.filter((run) => {
     return filter === "all" || run.status === filter;
   });
+
+  const sortedRuns = sortRuns(filteredRuns, sortField, sortDirection);
 
   return (
     <>
@@ -91,6 +107,17 @@ function App() {
           setFilter={setFilter}
         />
 
+        {state === "ready" && filteredRuns.length > 0 && (
+          <RunSort
+            sortField={sortField}
+            sortDirection={sortDirection}
+            onChange={(field, direction) => {
+              setSortField(field);
+              setSortDirection(direction);
+            }}
+          />
+        )}
+
         {state === "loading" && (
           <RunState
             title="Loading runs..."
@@ -111,8 +138,11 @@ function App() {
         {state === "ready" && (
           filteredRuns.length > 0 ? (
             <RunList
-              runs={filteredRuns}
+              runs={sortedRuns}
               onSelect={setSelectedRun}
+              sortField={sortField}
+              sortDirection={sortDirection}
+              onSort={handleSort}
             />
           ) : (
             <RunState

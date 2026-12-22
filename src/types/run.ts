@@ -13,3 +13,7 @@ export type Run = {
     logs: string[];
     result?: string;
 };
+
+export type SortField = "createdAt" | "durationSeconds";
+
+export type SortDirection = "asc" | "desc";

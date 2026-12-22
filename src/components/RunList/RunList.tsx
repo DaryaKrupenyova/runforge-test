@@ -1,21 +1,52 @@
-import type { Run } from "../../types/run";
+import type { Run, SortField, SortDirection, } from "../../types/run";
 import { RunItem } from "../RunItem/RunItem";
 import "./RunList.css";
 
 type RunListProps = {
   runs: Run[];
   onSelect: (run: Run) => void;
+  sortField: SortField;
+  sortDirection: SortDirection;
+  onSort: (field: SortField) => void;
 };
 
-export function RunList({ runs, onSelect }: RunListProps) {
+export function RunList({ runs, onSelect, sortField, sortDirection, onSort }: RunListProps) {
+  function getSortIcon(field: SortField) {
+    if (field !== sortField) return "↕";
+  
+    return sortDirection === "asc" ? "↑" : "↓";
+  }
+
   return (
     <div className="run-list">
-      <div className="run-list__header" aria-hidden="true">
+      <div className="run-list__header">
         <span>Run</span>
         <span>Repository / Branch</span>
         <span>Status</span>
-        <span>Created</span>
-        <span>Duration</span>
+
+        <button
+          type="button"
+          className="run-list__sort"
+          onClick={() => onSort("createdAt")}
+          data-active={sortField === "createdAt"}
+        >
+          Created
+          <span aria-hidden="true">
+            {getSortIcon("createdAt")}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          className="run-list__sort"
+          onClick={() => onSort("durationSeconds")}
+          data-active={sortField === "durationSeconds"}
+        >
+          Duration
+          <span aria-hidden="true">
+            {getSortIcon("durationSeconds")}
+          </span>
+        </button>
       </div>
 
       <ul className="run-list__items">

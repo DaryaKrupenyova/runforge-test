@@ -25,6 +25,35 @@
   text-transform: uppercase;
 }
 
+.run-list__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+
+  color: var(--color-text-secondary);
+  transition: color var(--transition);
+}
+
+.run-list__sort span {
+  font-size: 15px;
+  line-height: 1;
+  opacity: 0.5;
+}
+
+.run-list__sort:hover,
+.run-list__sort[data-active="true"] {
+  color: var(--color-primary);
+}
+
+.run-list__sort[data-active="true"] span {
+  opacity: 1;
+}
+
 @media (max-width: 960px) {
   .run-list {
     background-color: transparent;
