@@ -1,75 +1,60 @@
-# React + TypeScript + Vite
+# Runforge · Runs
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[Открыть демо на Vercel](https://runforge-runs-demo-three.vercel.app/)
 
-Currently, two official plugins are available:
+Страница для просмотра запусков AI-агентов на React, TypeScript и Vite. В списке можно найти запуск по названию или репозиторию, отфильтровать запуски по статусу и открыть логи и результат.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Локальный запуск
 
-## React Compiler
+Рекомендуется Node.js 22.18 или новее и npm. В папке с `package.json` выполните команды
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Откройте адрес из терминала, обычно [http://localhost:5173](http://localhost:5173).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Отдельный сервер и ключи API не нужны. Локальный mock-сервис возвращает девять запусков с задержкой 600 мс. Даты отображаются в часовом поясе браузера.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Как проверить интерфейс
 
-```
+- **Поиск и фильтры.** Введите `web-platform` и выберите **Failed**. В списке останется **Build preview**. Счётчики рядом со статусами учитывают поисковый запрос.
+- **Детали.** Нажмите на строку или карточку запуска. В окне появятся сведения о запуске, логи и результат, если он есть. Закройте окно клавишей Esc или крестиком. Поиск и выбранный статус сохранятся.
+- **Пустая выдача.** Для того же запроса выберите **Queued**. Нажмите **Reset filters**, чтобы очистить поиск и вернуться ко всем запускам.
+- **Ошибка загрузки.** Добавьте `?error=1` к адресу страницы или откройте [пример на стандартном порту](http://localhost:5173/?error=1). Первый запрос завершится ошибкой. Нажмите **Retry**, чтобы загрузить список. При обновлении страницы с этим параметром ошибка повторится.
+
+### Сортировка и мобильная версия
+
+По умолчанию новые запуски идут первыми. Нажмите **Created** или **Duration**, чтобы выбрать сортировку по дате создания или длительности. Повторное нажатие меняет направление. При сортировке по длительности запуски без известного времени выполнения всегда идут последними.
+
+При ширине экрана до 960 px включительно строки превращаются в карточки, а порядок можно выбрать в списке **Sort by**. При ширине до 680 px карточки выстраиваются в одну колонку.
+
+## Тесты и сборка
+
+| Команда | Назначение |
+| --- | --- |
+| `npm run test` | Запустить все тесты один раз |
+| `npm run test:watch` | Перезапускать тесты при изменении файлов |
+| `npm run lint` | Проверить код с помощью ESLint |
+| `npm run format:check` | Проверить форматирование без изменения файлов |
+| `npm run format` | Отформатировать код с помощью Prettier |
+| `npm run build` | Проверить типы и собрать приложение в `dist/` |
+| `npm run preview` | Запустить локальный просмотр готовой сборки |
+
+Четыре теста на Vitest и React Testing Library проверяют загрузку списка, фильтрацию по статусу, поиск по репозиторию без учёта регистра и пробелов по краям запроса, а также открытие и закрытие окна с логами и результатом.
+
+Тесты выполняются в jsdom. Методы `showModal()` и `close()` при необходимости имитируются в `src/test/setup.ts`, поэтому поведение фокуса и закрытие по Esc стоит проверять в браузере.
+
+## Структура проекта
+
+| Путь | Содержимое |
+| --- | --- |
+| `src/App.tsx` | Загрузка данных, состояние страницы, поиск, фильтрация и выбор запуска |
+| `src/components/` | Компоненты интерфейса и их CSS-стили |
+| `src/types/run.ts` | Типы запусков, фильтров и сортировки |
+| `src/mocks/runs.ts` | Примеры запусков со всеми четырьмя статусами |
+| `src/services/runs.ts` | Асинхронный mock-сервис и имитация ошибки |
+| `src/utils/` | Сортировка, форматирование дат и длительности |
+| `src/App.test.tsx` | Тесты пользовательских сценариев |
+| `src/test/setup.ts` | Настройка тестового окружения |
