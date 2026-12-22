@@ -97,13 +97,15 @@ function App() {
           </p>
         </div>
 
-        <RunFilters
-          runs={searchedRuns}
-          query={query}
-          setQuery={setQuery}
-          filter={filter}
-          setFilter={setFilter}
-        />
+        {state === "ready" && (
+          <RunFilters
+            runs={searchedRuns}
+            query={query}
+            setQuery={setQuery}
+            filter={filter}
+            setFilter={setFilter}
+          />
+        )}
 
         {state === "ready" && filteredRuns.length > 0 && (
           <RunSort
