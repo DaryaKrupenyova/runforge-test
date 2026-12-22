@@ -9,13 +9,7 @@ type RunFiltersProps = {
   setFilter: (filter: RunFilter) => void;
 };
 
-const filters: RunFilter[] = [
-  "all",
-  "queued",
-  "running",
-  "succeeded",
-  "failed",
-];
+const filters: RunFilter[] = ["all", "queued", "running", "succeeded", "failed"];
 
 export function RunFilters({
   runs,
@@ -45,9 +39,7 @@ export function RunFilters({
           >
             {value}
 
-            <span className="run-filters__count">
-              {getCount(value)}
-            </span>
+            <span className="run-filters__count">{getCount(value)}</span>
           </button>
         ))}
       </div>

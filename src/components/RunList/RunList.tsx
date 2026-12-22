@@ -1,4 +1,4 @@
-import type { Run, SortField, SortDirection, } from "../../types/run";
+import type { Run, SortField, SortDirection } from "../../types/run";
 import { RunItem } from "../RunItem/RunItem";
 import "./RunList.css";
 
@@ -10,10 +10,16 @@ type RunListProps = {
   onSort: (field: SortField) => void;
 };
 
-export function RunList({ runs, onSelect, sortField, sortDirection, onSort }: RunListProps) {
+export function RunList({
+  runs,
+  onSelect,
+  sortField,
+  sortDirection,
+  onSort,
+}: RunListProps) {
   function getSortIcon(field: SortField) {
     if (field !== sortField) return "↕";
-  
+
     return sortDirection === "asc" ? "↑" : "↓";
   }
 
@@ -31,9 +37,7 @@ export function RunList({ runs, onSelect, sortField, sortDirection, onSort }: Ru
           data-active={sortField === "createdAt"}
         >
           Created
-          <span aria-hidden="true">
-            {getSortIcon("createdAt")}
-          </span>
+          <span aria-hidden="true">{getSortIcon("createdAt")}</span>
         </button>
 
         <button
@@ -43,19 +47,13 @@ export function RunList({ runs, onSelect, sortField, sortDirection, onSort }: Ru
           data-active={sortField === "durationSeconds"}
         >
           Duration
-          <span aria-hidden="true">
-            {getSortIcon("durationSeconds")}
-          </span>
+          <span aria-hidden="true">{getSortIcon("durationSeconds")}</span>
         </button>
       </div>
 
       <ul className="run-list__items">
         {runs.map((run) => (
-          <RunItem
-            key={run.id}
-            run={run}
-            onSelect={onSelect}
-          />
+          <RunItem key={run.id} run={run} onSelect={onSelect} />
         ))}
       </ul>
     </div>

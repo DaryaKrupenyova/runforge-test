@@ -19,37 +19,24 @@ export function RunItem({ run, onSelect }: RunItemProps) {
         aria-haspopup="dialog"
       >
         <span className="run-item__info run-item__info--main">
-          <span className="run-item__name">
-            {run.name}
-          </span>
+          <span className="run-item__name">{run.name}</span>
 
-          <span className="run-item__id">
-            #{run.id}
-          </span>
+          <span className="run-item__id">#{run.id}</span>
         </span>
 
         <span className="run-item__info run-item__info--repo">
-          <span className="run-item__repository">
-            {run.repository}
-          </span>
+          <span className="run-item__repository">{run.repository}</span>
 
-          <span className="run-item__branch">
-            {run.branch}
-          </span>
+          <span className="run-item__branch">{run.branch}</span>
         </span>
 
         <StatusBadge status={run.status} />
 
-        <time
-          className="run-item__date"
-          dateTime={run.createdAt}
-        >
+        <time className="run-item__date" dateTime={run.createdAt}>
           {formatDate(run.createdAt)}
         </time>
 
-        <span className="run-item__duration">
-          {formatDuration(run.durationSeconds)}
-        </span>
+        <span className="run-item__duration">{formatDuration(run.durationSeconds)}</span>
 
         <span className="run-item__arrow" aria-hidden="true">
           →

@@ -52,9 +52,7 @@ describe("App", () => {
 
     expect(dialog).toBeInTheDocument();
     expect(details.getByText("28 tests passed")).toBeInTheDocument();
-    expect(
-      details.getByText("Fixed two flaky checkout tests.")
-    ).toBeInTheDocument();
+    expect(details.getByText("Fixed two flaky checkout tests.")).toBeInTheDocument();
 
     await user.click(details.getByRole("button", { name: "Close details" }));
 

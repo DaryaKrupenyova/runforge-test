@@ -20,14 +20,10 @@ const sortOptions: SortOption[] = [
   { label: "Shortest first", field: "durationSeconds", direction: "asc" },
 ];
 
-export function RunSort({
-  sortField,
-  sortDirection,
-  onChange,
-}: RunSortProps) {
+export function RunSort({ sortField, sortDirection, onChange }: RunSortProps) {
   function handleChange(value: string) {
     const option = sortOptions.find(
-      (item) => `${item.field}-${item.direction}` === value
+      (item) => `${item.field}-${item.direction}` === value,
     );
 
     if (option) {
@@ -45,10 +41,7 @@ export function RunSort({
         onChange={(e) => handleChange(e.target.value)}
       >
         {sortOptions.map(({ label, field, direction }) => (
-          <option
-            key={`${field}-${direction}`}
-            value={`${field}-${direction}`}
-          >
+          <option key={`${field}-${direction}`} value={`${field}-${direction}`}>
             {label}
           </option>
         ))}

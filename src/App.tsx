@@ -18,14 +18,14 @@ function App() {
   const [selectedRun, setSelectedRun] = useState<Run | null>(null);
   const [sortField, setSortField] = useState<SortField>("createdAt");
   const [sortDirection, setSortDirection] = useState<SortDirection>("desc");
-  
+
   function loadRuns(fail = false) {
     let ignore = false;
-  
+
     fetchRuns(fail)
       .then((data) => {
         if (ignore) return;
-  
+
         setRuns(data);
         setState("ready");
       })
@@ -34,7 +34,7 @@ function App() {
           setState("error");
         }
       });
-  
+
     return () => {
       ignore = true;
     };
@@ -55,7 +55,7 @@ function App() {
       setSortDirection((prev) => (prev === "asc" ? "desc" : "asc"));
       return;
     }
-  
+
     setSortField(field);
     setSortDirection("desc");
   }
@@ -63,7 +63,7 @@ function App() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const shouldFail = params.get("error") === "1";
-  
+
     return loadRuns(shouldFail);
   }, []);
 
@@ -88,9 +88,7 @@ function App() {
 
       <main className="container runs-page">
         <div className="runs-page__heading">
-          <span className="runs-page__label">
-            Agent activity
-          </span>
+          <span className="runs-page__label">Agent activity</span>
 
           <h1 className="runs-page__title">Runs.</h1>
 
@@ -118,12 +116,7 @@ function App() {
           />
         )}
 
-        {state === "loading" && (
-          <RunState
-            title="Loading runs..."
-            isLoading
-          />
-        )}
+        {state === "loading" && <RunState title="Loading runs..." isLoading />}
 
         {state === "error" && (
           <RunState
@@ -135,8 +128,8 @@ function App() {
           />
         )}
 
-        {state === "ready" && (
-          filteredRuns.length > 0 ? (
+        {state === "ready" &&
+          (filteredRuns.length > 0 ? (
             <RunList
               runs={sortedRuns}
               onSelect={setSelectedRun}
@@ -151,17 +144,13 @@ function App() {
               actionLabel="Reset filters"
               onAction={handleResetFilters}
             />
-          )
-        )}
+          ))}
       </main>
       {selectedRun && (
-        <RunDetails
-          run={selectedRun}
-          onClose={() => setSelectedRun(null)}
-        />
+        <RunDetails run={selectedRun} onClose={() => setSelectedRun(null)} />
       )}
     </>
   );
 }
 
-export default App
+export default App;
