@@ -1,0 +1,115 @@
+:root {
+  /* Colors */
+  --color-background: #f5f2ec;
+  --color-surface: #fffdf9;
+  --color-primary: #0b1c35;
+  --color-text: #191917;
+  --color-text-secondary: #6b6963;
+  --color-border: #e2ded6;
+  --color-hover: #f0ede7;
+  --color-focus: #42689b;
+
+  /* Typography */
+  --font-heading: "DM Serif Display", Georgia, serif;
+  --font-body: "DM Sans Variable", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Layout */
+  --container-width: 1200px;
+
+  /* Transitions */
+  --transition: 0.2s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+pre {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+}
+
+button {
+  padding: 0;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+::selection {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.container {
+  width: min(var(--container-width), 100% - 64px);
+  margin-inline: auto;
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
