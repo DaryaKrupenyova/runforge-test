@@ -1,0 +1,165 @@
+.run-item {
+  border-top: 1px solid var(--color-border);
+}
+
+.run-item__button {
+  display: grid;
+  grid-template-columns: var(--run-columns);
+  align-items: center;
+  gap: var(--space-md);
+
+  width: 100%;
+  padding: 20px var(--space-lg);
+
+  text-align: left;
+  color: var(--color-text);
+
+  transition: background-color var(--transition);
+}
+
+.run-item__button:hover {
+  background-color: var(--color-hover);
+}
+
+.run-item__button:focus-visible {
+  outline-offset: -3px;
+}
+
+.run-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.run-item__name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.run-item__repository {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.run-item__id,
+.run-item__branch {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.run-item__name,
+.run-item__repository,
+.run-item__branch {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.run-item__date {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.run-item__duration {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+.run-item__arrow {
+  justify-self: end;
+
+  font-size: 20px;
+  color: var(--color-text-secondary);
+
+  transition:
+    transform var(--transition),
+    color var(--transition);
+}
+
+.run-item__button:hover .run-item__arrow {
+  color: var(--color-primary);
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .run-item__arrow {
+    transition: none;
+  }
+
+  .run-item__button:hover .run-item__arrow {
+    transform: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .run-item {
+    min-width: 0;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .run-item__button {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "main status"
+      "repo repo"
+      "date duration";
+
+    gap: var(--space-md);
+    height: 100%;
+    padding: 20px;
+  }
+
+  .run-item__info--main {
+    grid-area: main;
+  }
+
+  .run-item__info--repo {
+    grid-area: repo;
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .run-item__button .status-badge {
+    grid-area: status;
+    align-self: start;
+    justify-self: end;
+  }
+
+  .run-item__date {
+    grid-area: date;
+    font-size: 13px;
+  }
+
+  .run-item__duration {
+    grid-area: duration;
+    justify-self: end;
+  }
+
+  .run-item__arrow {
+    display: none;
+  }
+
+  .run-item__name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 600px) {
+  .run-item__button {
+    padding: var(--space-md);
+    gap: 12px;
+  }
+
+  .run-item__name {
+    font-size: 15px;
+  }
+}
